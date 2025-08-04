@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Rangavalli Seva</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background-color: #006400;
+      padding: 20px 0;
+    }
+
+    .app-logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid white;
+      object-fit: cover;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .description {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .download-section {
+      margin-top: 40px;
+    }
+
+    .download-btn {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .download-count {
+      margin-top: 15px;
+      color: #555;
+      font-size: 16px;
+    }
+
+    .screenshots {
+      margin-top: 30px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 10px;
+    }
+
+    .screenshots img {
+      width: 250px;
+      height: auto;
+      margin: 0 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .support {
+      margin-top: 30px;
+    }
+
+    .whatsapp {
+      background-color: #25d366;
+      color: white;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 8px;
+      display: inline-block;
+      font-size: 18px;
+    }
+
+    footer {
+      margin-top: 50px;
+      color: #999;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="app-logo.png" alt="App Logo" class="app-logo">
+  </header>
+
+  <div class="container">
+
+    <p class="description">রাঙ্গাবালী উপজেলা সেবার জন্য একটি সহজ ও দ্রুত অ্যাপ।</p>
+
+    <div class="screenshots">
+      <img src="screenshot1.jpg" alt="Screenshot 1">
+      <img src="screenshot2.jpg" alt="Screenshot 2">
+      <img src="screenshot3.jpg" alt="Screenshot 3">
+      <img src="screenshot4.jpg" alt="Screenshot 4">
+    </div>
+
+    <div class="download-section">
+      <a class="download-btn" href="#" onclick="downloadApp()">⬇️ ডাউনলোড করুন</a>
+      <div class="download-count">🔁 মোট ডাউনলোড: <strong id="download-count">0</strong></div>
+    </div>
+
+    <div class="support">
+      <a class="whatsapp" href="https://wa.me/8801610241563">📞 হোয়াটসঅ্যাপে যোগাযোগ করুন</a>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 Rangavalli Seva. All rights reserved.
+  </footer>
+
+  <script>
+    let count = localStorage.getItem("downloadCount");
+    if (!count) {
+      count = 0;
+    }
+    document.getElementById("download-count").textContent = count;
+
+    function downloadApp() {
+      count++;
+      localStorage.setItem("downloadCount", count);
+      document.getElementById("download-count").textContent = count;
+      // নিচের লাইনটি সরাসরি seva.apk ডাউনলোড করবে:
+      window.open("seva.apk", "_blank");
+    }
+  </script>
+
+</body>
+</html>
